@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>The Mental Struggles of an Aspiring Hero</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-phase="white" data-entered="false">
+
+  <!-- Camadas de fundo e progresso -->
+  <div id="dual-backdrop" aria-hidden="true"></div>
+  <div id="progress-bar" aria-hidden="true"></div>
+  <canvas id="butterfly-canvas" aria-hidden="true"></canvas>
+
+  <!-- TELA INICIAL: BORBOLETA BRANCA + TOUCH TO START -->
+  <section id="intro-screen" aria-label="Tela inicial">
+    <button id="start-trigger" type="button" aria-label="Touch to Start">
+      <svg class="hero-butterfly" viewBox="0 0 120 100" aria-hidden="true">
+        <path class="wing-left" d="M58 48 C42 14, 8 12, 12 42 C14 55, 38 56, 58 50 Z" />
+        <path class="wing-left" d="M58 52 C38 56, 18 68, 28 84 C36 94, 54 78, 58 56 Z" />
+        <path class="wing-right" d="M62 48 C78 14, 112 12, 108 42 C106 55, 82 56, 62 50 Z" />
+        <path class="wing-right" d="M62 52 C82 56, 102 68, 92 84 C84 94, 66 78, 62 56 Z" />
+        <path class="wing-vein wing-left" d="M54 46 C40 28, 22 28, 22 41" />
+        <path class="wing-vein wing-right" d="M66 46 C80 28, 98 28, 98 41" />
+        <rect class="butterfly-body" x="58.5" y="34" width="3" height="34" rx="1.5" />
+        <path class="antenna" d="M59 35 C55 25, 49 22, 46 23" />
+        <path class="antenna" d="M61 35 C65 25, 71 22, 74 23" />
+      </svg>
+      <span class="start-prompt">Touch to Start.</span>
+    </button>
+  </section>
+
+  <!-- CONTROLE DE TRILHA DE PIANO + VOLUME -->
+  <div id="audio-dock" aria-label="Controle de trilha sonora">
+    <button id="piano-toggle" type="button" aria-pressed="false">♪ PIANO: OFF</button>
+    <label class="volume-wrap" for="piano-volume">
+      <span class="volume-label">VOL</span>
+      <input id="piano-volume" type="range" min="0" max="100" value="55" aria-label="Volume do piano">
+    </label>
+  </div>
+
+  <!-- NAVEGAÇÃO LATERAL -->
+  <nav class="act-rail" aria-label="Navegação dos Registros">
+    <button data-go="act-1" data-act="1">I · WHITE</button>
+    <button data-go="act-2" data-act="2">II · BLACK</button>
+    <button data-go="act-3" data-act="3">III · LAMENT</button>
+  </nav>
+
+  <!-- HISTÓRIA PRINCIPAL (REVELADA APÓS O CLIQUE) -->
+  <main id="story-main">
+    <section id="hero" data-beat data-phase="white" data-act="0">
+      <span class="code-tag">OATHSWORN // JOGI RAPPA</span>
+      <h1>The Mental Struggles of an Aspiring Hero</h1>
+      <p class="subtitle">“Do they deserve a place to live in like us?”</p>
+
+      <div class="dossier-box">
+        <p>↓ Let's take a peek on what he is thinking about. ↓</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="act-1" data-beat data-phase="white" data-act="1">
+      <h2>I. Summer of my First Year — "I'm proud of you."</h2>
+      <div class="dossier-box">
+        <p>Those were the words that my mentor said to me before he left to attend on his affairs. After that day, each time I tried to contact him, I would feel a sense of loss and longing.</p>
+        <p>Then when we were all having a training in the USJ, I couldn't help but think about his absence. That's when a group of cloaked people invaded the place with a creatue of some sorts walking beside them.</p>
+        <p>Our Principal Keith managed to quickly subdue the creature while we were protecting each other against those cloaked figures, but, before the creature exploded I saw him take a look at me with a sorrowful expression but the last thing I saw before the creature exploded was a brown tail.</p>
+        <p>I wanted to deny, I wanted to believe he was alright or just away doing his stuff. But the truth was laid before my eyes. He was the only one around Ashura with a brown tail because of his quirk and that creature had that same thing.</p>
+        <p>As the event came to a close, I couldn't help but feel a deep sense of loss and responsibility. Responsabilty that I don't think I can carry alone. My friend Shinji who at the time was a Azure's sidekick fought alongside us to fend off the invaders and I told him that I saw regarding Rien. I cried while leaning on his shoulder.</p>
+        <p>Little did I know that this would be the last time I would see him as well. He was badly injured but faked it with a smile so that I wouldn't worry about his well being. Some days later he was found at the hospital already taking his last breath.</p>
+        <p>. . .</p>
+        <p>A cake for my dear friend who I considered my brother and a rice pudding for my mentor still rests inside the fridge.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="act-2" data-beat data-phase="black" data-act="2">
+      <h2>II. Winter of my Third Year — "Like an hourglass, life runs out."</h2>
+      <div class="dossier-box">
+        <p>As time passed, the weight of his absence grew heavier. The cold winter days seemed to mirror the chill in my heart. Before I knew we were already second year students in U.A. but sadly one of us was expelled from the school. His name was Toshi... a fun guy to chill with and my friend with whom I shared many memories and never won a training session when we were together in 2 vs 2.</p>
+        <p>After he was expelled I didn't contact him that much and at the same time some events were happening all around us. Especially with Kazutora, he was having some issues regarding a certain someone and began to have thoughts about killing that said person. I was against it of course, we're students trying to become heroes to save those that suffer from the chaos and not cause more chaos by killing a villain.</p>
+        <p>But then they came here in Ashura, while badly injured -- Azure showed up at the gym in U.A. and told us about the evil plans of the Germans that were residing inside the city of Ashura and asked for our help. Some people were excited to help out with the mission but others were hesitant. I was one of them, it was too much for us to risk with our feeble experience in combat especially for a battler in such a large scale.</p>
+        <p>Some days later, I received a message from Kazutora -- telling me that he would be away doing some of his affairs but I knew he was going trying to find both Gaspack and Akihiro to get his revenge. An activity that didn't last long because when we were having our third year exam he told me the sad news of Toshi's passing...</p>
+        <p>My mind short-circuited at the news. I couldn't believe it. How could someone so full of life just disappear like that? "Gaspack handed me his heart." -- memories of our time together chilling at the gym training together, when we all went to the beach and even when the grand plaza was still around. It was so vivid but soon those memories were shattered with the image of his lifeless body.</p>
+        <p>"How alone must've he felt in that moment?" -- I asked myself, as I tried to process the unimaginable loss. Even with that I had to keep going foward and while doing so we all managed to pass the third year exams.</p>
+        <p>Then the first battle came...</p>
+        <p>A scream on top of a building echoed through the air.</p>
+        <p>. . .</p>
+        <p>The silence was deafening. More suffocating than the cold itself.</p>
+        <p>Once back to U.A. with the rest of the team with two Germans apprehended one of us asked a certain question to each the others.</p>
+        <p>"Where is Arata?" -- realization came crashing down like a cascade. The scream that I head on top of the building was his and the only other person that we saw with the Germans was that blonde girl from days before.</p>
+        <p>Filled wiht rage I began to break the soldier's fingers that I was holding one by one...</p>
+        <p>"Please, don't be like me Jogi." Those were the last words I heard from my mentor before he vanished from this world.</p>
+        <p>With the small willpower that I had left in me, I stopped myself from continuing the torture. I couldn't say the same for Kazutora. He wanted to kill the German but I managed to intervene buying enough time for the teacher to arrive and take the German away from him.</p>
+        <p>I'm worried that Kazutora might do something reckless in his grief. I don't want him to become just like Akihiro...</p>
+        <p>. . .</p>
+        <p>A Cupcake and Frozen Yogurt were added alongside the other two desserts.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="act-3" data-beat data-phase="dual" data-act="3">
+      <h2>III. The Final Act - "The Eternal Funeral"</h2>
+      <div class="dossier-box">
+        <p>Six months have passed after the events regarding the Germans. The world has moved on, but the pain remains, carrying their will within me -- even tho they didn't ask me to carry it was a way for me to cope with the trauma. As if in the moment that I don't do it I'll forget about them and let them go.</p>
+        <p>"People only die if you forget about them." — a haunting truth that echoes in the depths of my heart.</p>
+        <p>Then the storm came after the calm. He was back, he gave us time to breathe while he was occupied with his games and with that he was after a certain someone. Ryoshu was by my side when we were all staying at U.A, but she looked at me and said...</p>
+        <p>"Someone just died, my danger sense is tingling." — a chilling realization that sent chills down my spine. Even while all of this was happening we didn't have time to react because after she told me that -- some individuals tried to attack the front of U.A. We managed to fend them off the school but one of them remained inside and he was transformed as Hayden when we caught him trying to lurk within us. It didn't take long for us to take him down and when the transformation ran off -- it was the girl from the day of the German battle, the same girl who took Arata and killed him. The same one that attacked Atlas when we were outisde that one time.</p>
+        <p>Kazutora and some others wanted to kill her but that would be bad, especially because we're trying to be heroes, "We can't let our emotions override our judgment." I thought to myself but deep down I knew that wasn't what I wanted to do. If she died right there things settle, many wouldn't suffer from her evil doings but... Could we really do that? We're not reapers to take the life of a person when we please, we're aspiring heroes.</p>
+        <p>And just like last time, I found myself questioning the path I was on. The teacher showed up and took the girl away from us. It was a wise decision from her part because if it were up to the majority she would've died just there inside that classroom.</p>
+        <p>. . .</p>
+        <p>I'm worried about both Kazutora and Aru, they're both having thoughts about killing villains.</p>
+        <p>That event made Kazutora become more and more consumed by his anger. Then suddenly one day he went to find Akihiro again -- dread filled my heart as I realized what he might get himself into. We all heard about a distress call regarding certain individuals by Latom and when we arrived there we saw them there...</p>
+        <p>His attack was faster than light himself and when I blinked... Two people were split in half... Shoyo and Kazutora, one being my junior and the other my Best Friend. We tried to retrieve their bodies but that guy was waiting for us -- he tried to kills us again. We managed to ran away but minutes after we spotted him, with the usage of my quirk I was able to subdue his movement.</p>
+        <p>But then he chanted...</p>
+        <p>"Scale of the dragon, Recoil, Twin meteors, World cutting slash"... The same blinding light that split both Kazutora and Shoyo in half and... the same cut was just now slicing my body.</p>
+        <p>Before I fell to the ground I could clearly see, black & white butterflies, dancing all around me as the world began to fade.</p>
+        <p>. . .</p>
+        <p>Waking up after that was a painful experience. I could still my chest being split in half. The lingering pain was unbearable and the memories of what happened haunted me. Especially the faces of those I lost, Kazutora and Shoyo. Cruelly I didn't have time to feel the weight of everything that happened on that day because when I check my phone there was already a message from our teacher:</p>
+        <p>"Get your suits ready. We're going to a funeral." — Just like a robot, devoid of any emotion on that time. I did as instructed and met everybody there at the church. Ryoshu was also there, telling me how worried she was because everybody told her that I died on that day, even now I still don't understand how I'm alive from such injuries. The butterflies were still lingering around me as if they were trying to comfort me or even mock me, that made my blood boil.</p>
+        <p>Because of my weakness, I couldn't save them. I lashed out at Atlas inside the church and even had an awful discussion with my girlfriend...</p>
+        <p>My eyes are growing heavier everyday.</p>
+        <p>. . .</p>
+        <p>Now an Orange Ice Cream and a Strawberry Ice Cream join the other desserts that would never meet their respective owner</p>
+        <p>As days went by the butterflies were a constant reminder of my failings, lingering in my mind like a haunting melody. Sometimes when I blinked I could vividly see them dancing around my surroundings. That's when we saw loitering at the Ashura's park the same girl that we apprehended before for the murder of Arata.</p>
+        <p>"WHY WHY WHY WHY WHY WHY WHY WHY WHY!?!?!?" — I repeatedly thought to myself while the butterflies swirled around me -- I sworn I could hear them mocking me, telling to kill that girl. But I knew I couldn't. Not right there where everybody was surrounding me and so I went to where I wanted to go.</p>
+        <p>Visiting Kazutora and Shoyo at the cemetery became my usual routine when I woke up. Always having a conversation with their spirits. Especially Kazutora when I talked with him, as if I could almost feel his presence. It was both comforting and haunting, he's constantly teling me to kill the villains but I know I shouldn't waver -- I shouldn't let my emotions override my judgment, but the sweet lies of a better place with their death were a constant reminder that the world would be a better place if they were all dead.</p>
+        <p>When I was by the beach one day the same person that killed both Kazutora and Shoyo appeared before me. Akihiro... we had a deep conversation regarding certain topics... I told him exactly what I was feeling. I told him that Kazutora lingered on my mind every single day, demanding me to kill the man that was in front of me. My rational side knows that the right thing to do is to resist these urges, but the weight of my loss makes it difficult to maintain that stance. I want to kill him not apprehend. I want to make him feel pain but not solitude. I want him to feel the same loneliness they felt when they died, not when he gets arrested.</p>
+        <p>Soon after he left and I was alone...</p>
+        <p>Some days passeed after that encounter and we had our hero exam. Most of us passed while others became sidekicks.</p>
+        <p>I'm a hero now, a young and inexperienced one.</p>
+        <p>There are two new butterflies that have appeared, their colors a stark contrast to the ones that haunted me before. One being a shade of blue while the other a shade of red.</p>
+        <p>One tells me that Moral Justice is the right path for being a hero, while the other tells me that Absolute Justice is the only way to honor their memory.</p>
+        <p>Maybe I'm just tired...</p>
+        <p>. . .</p>
+        <p>Where should I go from here? I don't know anymore.</p>
+      </div>
+    </section>
+
+    <!-- ESCOLHA FINAL: BORBOLETA AZUL VS VERMELHA -->
+    <section id="justice-choice" aria-label="Escolha Final de Justiça">
+      <p class="choice-kicker">FINAL JUDGMENT</p>
+
+      <div class="butterfly-choices">
+        <!-- Borboleta Azul: Moral Justice -->
+        <button
+          type="button"
+          class="choice-butterfly moral"
+          data-choice="moral"
+          aria-label="Moral Justice"
+        >
+          <span class="choice-hover-label">Moral Justice</span>
+          <svg class="choice-svg" viewBox="0 0 120 100" aria-hidden="true">
+            <path class="wing-left" d="M58 48 C42 14, 8 12, 12 42 C14 55, 38 56, 58 50 Z" />
+            <path class="wing-left" d="M58 52 C38 56, 18 68, 28 84 C36 94, 54 78, 58 56 Z" />
+            <path class="wing-right" d="M62 48 C78 14, 112 12, 108 42 C106 55, 82 56, 62 50 Z" />
+            <path class="wing-right" d="M62 52 C82 56, 102 68, 92 84 C84 94, 66 78, 62 56 Z" />
+            <rect class="butterfly-body" x="58.5" y="34" width="3" height="34" rx="1.5" />
+            <path class="antenna" d="M59 35 C55 25, 49 22, 46 23" />
+            <path class="antenna" d="M61 35 C65 25, 71 22, 74 23" />
+          </svg>
+        </button>
+
+        <!-- Borboleta Vermelha: Absolute Justice -->
+        <button
+          type="button"
+          class="choice-butterfly absolute"
+          data-choice="absolute"
+          aria-label="Absolute Justice"
+        >
+          <span class="choice-hover-label">Absolute Justice</span>
+          <svg class="choice-svg" viewBox="0 0 120 100" aria-hidden="true">
+            <path class="wing-left" d="M58 48 C42 14, 8 12, 12 42 C14 55, 38 56, 58 50 Z" />
+            <path class="wing-left" d="M58 52 C38 56, 18 68, 28 84 C36 94, 54 78, 58 56 Z" />
+            <path class="wing-right" d="M62 48 C78 14, 112 12, 108 42 C106 55, 82 56, 62 50 Z" />
+            <path class="wing-right" d="M62 52 C82 56, 102 68, 92 84 C84 94, 66 78, 62 56 Z" />
+            <rect class="butterfly-body" x="58.5" y="34" width="3" height="34" rx="1.5" />
+            <path class="antenna" d="M59 35 C55 25, 49 22, 46 23" />
+            <path class="antenna" d="M61 35 C65 25, 71 22, 74 23" />
+          </svg>
+        </button>
+
+        <!-- Borboleta Roxa: Revela o outro caminho sem alterar o voto -->
+        <button
+          type="button"
+          id="peek-other-butterfly"
+          class="choice-butterfly solemn-peek"
+          hidden
+          aria-label="See the other outcome"
+        >
+          <span class="choice-hover-label">See the other path</span>
+          <svg class="choice-svg" viewBox="0 0 120 100" aria-hidden="true">
+            <path class="wing-left" d="M58 48 C42 14, 8 12, 12 42 C14 55, 38 56, 58 50 Z" />
+            <path class="wing-left" d="M58 52 C38 56, 18 68, 28 84 C36 94, 54 78, 58 56 Z" />
+            <path class="wing-right" d="M62 48 C78 14, 112 12, 108 42 C106 55, 82 56, 62 50 Z" />
+            <path class="wing-right" d="M62 52 C82 56, 102 68, 92 84 C84 94, 66 78, 62 56 Z" />
+            <rect class="butterfly-body" x="58.5" y="34" width="3" height="34" rx="1.5" />
+            <path class="antenna" d="M59 35 C55 25, 49 22, 46 23" />
+            <path class="antenna" d="M61 35 C65 25, 71 22, 74 23" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Caixa simples revelada ao clicar -->
+      <div id="choice-outcome-box" class="dossier-box outcome-box" hidden>
+        <h3 id="outcome-title"></h3>
+        <p id="outcome-text"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="story-footer">
+    <p>I'm tired...</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
